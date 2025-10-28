@@ -1,0 +1,3153 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مارکت بات پلاس - فروشگاه ربات‌های حرفه‌ای - روبیکا و ربات شاد</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css">
+    <link rel="icon" href="https://i.postimg.cc/6q8m2QWN/logonomy-1746411958194.jpg" type="image/png">
+    <style>
+        :root {
+            --primary-color: #e63946;
+            --secondary-color: #a8dadc;
+            --accent-color: #ffddd2;
+            --dark-color: #1d3557;
+            --light-color: #f1faee;
+            --rubika-color: #457b9d;
+            --shad-color: #fdcb6e;
+            --success-color: #2a9d8f;
+            --warning-color: #e9c46a;
+            --danger-color: #d62828;
+            --website-color: #6a4c93;
+            --graphic-color: #f72585;
+            --button-text-color: #1a73e8;
+        }
+        
+        body {
+            font-family: Vazir, sans-serif;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            overflow-x: hidden;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+        
+        .navbar-brand img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, rgba(230, 57, 70, 0.9), rgba(29, 53, 87, 0.9));
+            color: white;
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1620712943543-bcc374c3f58b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
+            opacity: 0.15;
+            z-index: -1;
+        }
+        
+        .main-btn-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        @media (max-width: 992px) {
+            .main-btn-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .main-btn-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .main-btn {
+            background: white;
+            border: none;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .main-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: -1;
+        }
+        
+        .main-btn:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+        
+        .main-btn:hover::before {
+            opacity: 1;
+        }
+        
+        .main-btn:hover .btn-icon {
+            color: white;
+        }
+        
+        .btn-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .main-btn h3, .main-btn p {
+            color: var(--button-text-color);
+        }
+        
+        .main-btn:hover h3, .main-btn:hover p {
+            color: white;
+        }
+        
+        .rotating-texts {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            margin: 40px 0;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .rotating-text {
+            position: absolute;
+            opacity: 0;
+            transition: all 0.5s ease;
+            text-align: center;
+            padding: 0 20px;
+            width: 100%;
+        }
+        
+        .rotating-text.active {
+            opacity: 1;
+        }
+        
+        .rotating-images {
+            display: flex;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            margin: 40px 0;
+            height: 300px;
+            position: relative;
+        }
+        
+        .rotating-image {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+        
+        .rotating-image.active {
+            opacity: 1;
+        }
+        
+        .ai-chatbot {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 1000;
+        }
+        
+        .chatbot-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .chatbot-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .chatbot-window {
+            position: absolute;
+            bottom: 80px;
+            left: 0;
+            width: 350px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            display: none;
+            transition: all 0.3s ease;
+            transform: scale(0.9);
+            opacity: 0;
+        }
+        
+        .chatbot-window.active {
+            display: block;
+            transform: scale(1);
+            opacity: 1;
+        }
+        
+        .chatbot-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chatbot-body {
+            padding: 15px;
+            height: 300px;
+            overflow-y: auto;
+        }
+        
+        .chatbot-footer {
+            padding: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .chatbot-message {
+            margin-bottom: 10px;
+            padding: 10px 15px;
+            border-radius: 10px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+        
+        .bot-message {
+            background-color: #f1f1f1;
+            margin-right: auto;
+        }
+        
+        .user-message {
+            background-color: var(--primary-color);
+            color: white;
+            margin-left: auto;
+        }
+        
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            background-color: #f1f1f1;
+            border-radius: 10px;
+            margin-right: auto;
+            width: fit-content;
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #666;
+            margin: 0 2px;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+        
+        .typing-dot:nth-child(1) {
+            animation-delay: 0s;
+        }
+        
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-5px); }
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 50%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+        
+        .stats-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .stats-number {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .stats-label {
+            font-size: 1.2rem;
+            color: var(--dark-color);
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .feature-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: -1;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+        
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+        
+        .feature-card:hover .feature-icon {
+            color: white;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .pricing-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pricing-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .pricing-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .pricing-price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        
+        .pricing-features {
+            padding: 20px;
+        }
+        
+        .pricing-features li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-right: 25px;
+        }
+        
+        .pricing-features li::before {
+            content: "✓";
+            color: var(--success-color);
+            position: absolute;
+            right: 0;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(230, 57, 70, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(230, 57, 70, 0.6);
+            color: white;
+        }
+        
+        .btn-outline-primary {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            background-color: transparent;
+        }
+        
+        .btn-outline-primary:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-color: transparent;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--dark-color), #1a1a1a);
+            color: white;
+            padding: 50px 0 20px;
+            position: relative;
+        }
+        
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 10px;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 80px 0;
+            }
+            
+            .section-title::after {
+                width: 70%;
+            }
+            
+            .ai-chatbot {
+                bottom: 15px;
+                left: 15px;
+            }
+            
+            .chatbot-window {
+                width: 280px;
+            }
+        }
+        
+        .robot-category {
+            margin-bottom: 50px;
+        }
+        
+        .robot-item {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .robot-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .robot-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .robot-price {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        .robot-description {
+            color: #666;
+            margin: 10px 0;
+        }
+        
+        .highlight {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .rubika-bg {
+            background-color: rgba(69, 123, 157, 0.1);
+            border-left: 4px solid var(--rubika-color);
+        }
+        
+        .shad-bg {
+            background-color: rgba(253, 203, 110, 0.1);
+            border-left: 4px solid var(--shad-color);
+        }
+        
+        .website-bg {
+            background-color: rgba(106, 76, 147, 0.1);
+            border-left: 4px solid var(--website-color);
+        }
+        
+        .graphic-bg {
+            background-color: rgba(247, 37, 133, 0.1);
+            border-left: 4px solid var(--graphic-color);
+        }
+        
+        .feature-2030 {
+            background: linear-gradient(135deg, #f72585, #7209b7);
+            color: white;
+            padding: 50px 0;
+            margin: 50px 0;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-2030-item {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-2030-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .feature-2030-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modern-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            background-color: white;
+            margin-bottom: 30px;
+        }
+        
+        .modern-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modern-card-img {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .modern-card-body {
+            padding: 25px;
+        }
+        
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .fab:hover {
+            transform: scale(1.1);
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-color);
+        }
+        
+        .card-3d {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .card-3d-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .card-3d:hover .card-3d-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .card-3d-front, .card-3d-back {
+            backface-visibility: hidden;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .card-3d-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border-radius: 15px;
+        }
+        
+        .new-features-section {
+            padding: 50px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .new-feature-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+            height: 100%;
+        }
+        
+        .new-feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .new-feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .new-feature-title {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        .new-feature-desc {
+            color: #666;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .nav-button {
+            padding: 10px 20px;
+            border-radius: 50px;
+            background-color: white;
+            color: var(--button-text-color);
+            border: 1px solid #ddd;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .nav-button:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* استایل‌های جدید برای فونت و فرم تماس */
+        @font-face {
+            font-family: 'Vazir';
+            src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/Vazir.woff2') format('woff2'),
+                 url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/Vazir.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .alert-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1100;
+            display: none;
+        }
+        
+        /* استایل‌های جدید برای سیستم کاربری */
+        .user-panel {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .user-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .user-messages {
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .message-item {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 10px;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .message-from {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .message-time {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .message-content {
+            margin-top: 5px;
+        }
+        
+        .message-unread {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+        }
+        
+        .login-form, .register-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .form-title {
+            margin-bottom: 25px;
+            text-align: center;
+            color: var(--dark-color);
+        }
+        
+        .form-footer {
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .form-switch {
+            color: var(--primary-color);
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .user-menu {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .user-menu-btn {
+            background: none;
+            border: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .user-menu-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            padding: 10px 0;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .user-menu:hover .user-menu-dropdown {
+            display: block;
+        }
+        
+        .user-menu-item {
+            padding: 8px 15px;
+            display: block;
+            color: var(--dark-color);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        
+        .user-menu-item:hover {
+            background-color: #f1f1f1;
+            color: var(--primary-color);
+        }
+        
+        .user-menu-divider {
+            height: 1px;
+            background-color: #eee;
+            margin: 5px 0;
+        }
+        
+        .avatar-upload {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .avatar-edit {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            z-index: 1;
+        }
+        
+        .avatar-edit input {
+            display: none;
+        }
+        
+        .avatar-edit label {
+            display: inline-block;
+            width: 34px;
+            height: 34px;
+            margin-bottom: 0;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 1px solid transparent;
+            box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.12);
+            cursor: pointer;
+            font-weight: normal;
+            transition: all .2s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+        }
+        
+        .avatar-edit label:hover {
+            background: #f1f1f1;
+            border-color: #d6d6d6;
+        }
+        
+        .badge-notification {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--danger-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- نوار ناوبری -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#" onclick="showPage('home')">
+                <img src="https://i.postimg.cc/6q8m2QWN/logonomy-1746411958194.jpg" alt="مارکت بات پلاس">
+                مارکت بات پلاس
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" onclick="showPage('home')">خانه</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('rubika-bots')">ربات‌های روبیکا</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('shad-bots')">ربات‌های شاد</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('uploader')">ربات آپلودر</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('website')">طراحی سایت</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('graphic')">طراحی گرافیک</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('features-2030')">ویژگی‌های 2030</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('contact')">تماس با ما</a>
+                    </li>
+                    <li class="nav-item user-menu" id="userMenuContainer" style="display: none;">
+                        <button class="nav-link user-menu-btn">
+                            <i class="fas fa-user-circle me-1"></i>
+                            <span id="usernameNav">کاربر</span>
+                            <span class="badge-notification" id="unreadMessagesBadge" style="display: none;"></span>
+                        </button>
+                        <div class="user-menu-dropdown">
+                            <a href="#" class="user-menu-item" onclick="showPage('user-profile')">
+                                <i class="fas fa-user me-2"></i> پروفایل
+                            </a>
+                            <a href="#" class="user-menu-item" onclick="showPage('user-messages')">
+                                <i class="fas fa-envelope me-2"></i> پیام‌ها
+                                <span class="badge-notification" id="unreadMessagesBadgeDropdown" style="display: none;"></span>
+                            </a>
+                            <div class="user-menu-divider"></div>
+                            <a href="#" class="user-menu-item text-danger" onclick="logout()">
+                                <i class="fas fa-sign-out-alt me-2"></i> خروج
+                            </a>
+                        </div>
+                    </li>
+                    <li class="nav-item" id="loginNavItem">
+                        <a class="nav-link" href="#" onclick="showPage('login')">ورود / ثبت نام</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- پیام آلرت -->
+    <div class="alert alert-success alert-dismissible fade show alert-message" role="alert">
+        <span id="alert-text"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+    <!-- صفحه اصلی -->
+    <div id="home" class="page active">
+        <!-- بخش اصلی -->
+        <section class="hero-section text-center">
+            <div class="container">
+                <h1 class="display-4 fw-bold mb-4">مارکت بات پلاس - فروشگاه ربات‌های حرفه‌ای</h1>
+                <p class="lead mb-5">با بهترین کیفیت و کمترین قیمت در بازار</p>
+                
+                <!-- دکمه‌های اصلی -->
+                <div class="main-btn-grid">
+                    <!-- دکمه 1: سفارش طراحی سایت -->
+                    <div class="main-btn" onclick="showPage('website')">
+                        <div class="btn-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3>سفارش طراحی سایت</h3>
+                        <p>طراحی حرفه‌ای وبسایت با جدیدترین تکنولوژی‌ها</p>
+                    </div>
+                    
+                    <!-- دکمه 2: ساخت انواع ربات -->
+                    <div class="main-btn" onclick="showPage('rubika-bots')">
+                        <div class="btn-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>ساخت انواع ربات</h3>
+                        <p>برای تمام پیام‌رسان‌های محبوب</p>
+                    </div>
+                    
+                    <!-- دکمه 3: گرافیک -->
+                    <div class="main-btn" onclick="showPage('graphic')">
+                        <div class="btn-icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h3>طراحی گرافیک</h3>
+                        <p>لوگو، بنر، پوستر و طراحی‌های خلاقانه</p>
+                    </div>
+                    
+                    <!-- دکمه 4: ربات آپلودر -->
+                    <div class="main-btn" onclick="showPage('uploader')">
+                        <div class="btn-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h3>ربات آپلودر</h3>
+                        <p>سرعت بالا با پشتیبانی از فایل‌های تا 2 گیگابایت</p>
+                    </div>
+                    
+                    <!-- دکمه 5: ربات‌های شاد -->
+                    <div class="main-btn" onclick="showPage('shad-bots')">
+                        <div class="btn-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>ربات‌های شاد</h3>
+                        <p>ربات‌های آموزشی و سرگرمی برای پیام‌رسان شاد</p>
+                    </div>
+                    
+                    <!-- دکمه 6: ربات‌های روبیکا -->
+                    <div class="main-btn" onclick="showPage('rubika-bots')">
+                        <div class="btn-icon">
+                            <i class="fab fa-telegram"></i>
+                        </div>
+                        <h3>ربات‌های روبیکا</h3>
+                        <p>ربات‌های حرفه‌ای برای پیام‌رسان روبیکا</p>
+                    </div>
+                    
+                    <!-- دکمه 7: ضمانت -->
+                    <div class="main-btn" data-target="guarantee">
+                        <div class="btn-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>ضمانت کیفیت</h3>
+                        <p>100% تضمین کیفیت و بازگشت وجه</p>
+                    </div>
+                    
+                    <!-- دکمه 8: تعداد کاربران -->
+                    <div class="main-btn" data-target="users">
+                        <div class="btn-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>تعداد کاربران</h3>
+                        <p>بیش از 10,000 کاربر راضی</p>
+                    </div>
+                    
+                    <!-- دکمه 9: رضایت کاربران -->
+                    <div class="main-btn" data-target="satisfaction">
+                        <div class="btn-icon">
+                            <i class="fas fa-smile"></i>
+                        </div>
+                        <h3>رضایت کاربران</h3>
+                        <p>امتیاز 4.9 از 5</p>
+                    </div>
+                    
+                    <!-- دکمه 10: وضعیت آپدیت -->
+                    <div class="main-btn" data-target="updates">
+                        <div class="btn-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <h3>وضعیت آپدیت</h3>
+                        <p>همیشه به‌روز با آخرین ویژگی‌ها</p>
+                    </div>
+                    
+                    <!-- دکمه 11: مشاوره -->
+                    <div class="main-btn" data-target="consultation">
+                        <div class="btn-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3>مشاوره رایگان</h3>
+                        <p>مشاوره تخصصی قبل از خرید</p>
+                    </div>
+                    
+                    <!-- دکمه 12: پشتیبانی -->
+                    <div class="main-btn" data-target="support">
+                        <div class="btn-icon">
+                            <i class="fas fa-life-ring"></i>
+                        </div>
+                        <h3>پشتیبانی 24/7</h3>
+                        <p>پاسخگویی سریع به سوالات شما</p>
+                    </div>
+                </div>
+                
+                <!-- متن‌های چرخشی -->
+                <div class="rotating-texts">
+                    <div class="rotating-text active">
+                        <h3>ربات آپلودر پرسرعت با قابلیت آپلود فایل‌های تا 2 گیگابایت</h3>
+                        <p class="text-muted">سرعت آپلود تا 7 مگابایت بر ثانیه</p>
+                    </div>
+                    <div class="rotating-text">
+                        <h3>طراحی سایت حرفه‌ای با جدیدترین تکنولوژی‌های روز دنیا</h3>
+                        <p class="text-muted">واکنشگرا و بهینه‌شده برای موتورهای جستجو</p>
+                    </div>
+                    <div class="rotating-text">
+                        <h3>ربات‌های اختصاصی برای پیام‌رسان‌های مختلف</h3>
+                        <p class="text-muted">شاد، روبیکا، تلگرام و ...</p>
+                    </div>
+                    <div class="rotating-text">
+                        <h3>طراحی گرافیک خلاقانه و حرفه‌ای برای برند شما</h3>
+                        <p class="text-muted">لوگو، بنر، پوستر و ...</p>
+                    </div>
+                    <div class="rotating-text">
+                        <h3>پشتیبانی 24 ساعته و 7 روز هفته</h3>
+                        <p class="text-muted">همیشه در کنار شما هستیم</p>
+                    </div>
+                    <div class="rotating-text">
+                        <h3>ضمانت کیفیت 100% برای تمام محصولات</h3>
+                        <p class="text-muted">در صورت عدم رضایت، وجه شما بازگردانده می‌شود</p>
+                    </div>
+                    <div class="rotating-text">
+                        <h3>بروزرسانی رایگان تمام ربات‌ها</h3>
+                        <p class="text-muted">همیشه از آخرین ویژگی‌ها بهره‌مند شوید</p>
+                    </div>
+                    <div class="rotating-text">
+                        <h3>مشاوره رایگان قبل از خرید</h3>
+                        <p class="text-muted">ما به شما کمک می‌کنیم بهترین انتخاب را داشته باشید</p>
+                    </div>
+                </div>
+                
+                <!-- تصاویر چرخشی -->
+                <div class="rotating-images">
+                    <img src="https://i.postimg.cc/HszvXnLM/Smart-Select-Chrome.jpg" class="rotating-image active" alt="ربات آپلودر">
+                    <img src="https://i.postimg.cc/505SJKYz/Smart-Select-Chrome.jpg" class="rotating-image" alt="طراحی سایت">
+                    <img src="https://i.postimg.cc/rpxSGZ9H/Smart-Select-Chrome.jpg" class="rotating-image" alt="ربات‌های شاد">
+                    <img src="https://i.postimg.cc/xdzPx19t/Smart-Select-Chrome.jpg" class="rotating-image" alt="گرافیک">
+                    <img src="https://i.postimg.cc/bJP1m0Cw/Smart-Select-Chrome.jpg" class="rotating-image" alt="پشتیبانی">
+                    <img src="https://i.postimg.cc/5y0Yrswb/Smart-Select-Chrome.jpg" class="rotating-image" alt="ربات سین زن روبیکا">
+                    <img src="https://i.postimg.cc/s2rBzjpn/Smart-Select-Chrome.jpg" class="rotating-image" alt="ربات مدیریت گروه">
+                    <img src="https://i.postimg.cc/R0d0zcCF/Smart-Select-Chrome.jpg" class="rotating-image" alt="انواع ربات ها">
+                    <img src="https://i.postimg.cc/B6vnZXtC/Smart-Select-Chrome.jpg" class="rotating-image" alt="ربات لوگو ساز">
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش آمار و ارقام -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-3 mb-4">
+                        <div class="stats-card">
+                            <div class="stats-number">1,771+</div>
+                            <div class="stats-label">بازدید روزانه</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="stats-card">
+                            <div class="stats-number">10,000+</div>
+                            <div class="stats-label">کاربر فعال</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="stats-card">
+                            <div class="stats-number">100%</div>
+                            <div class="stats-label">رضایت مشتری</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="stats-card">
+                            <div class="stats-number">24/7</div>
+                            <div class="stats-label">پشتیبانی</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش جدید: ویژگی‌های ویژه -->
+        <section class="new-features-section py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-title fw-bold">ویژگی‌های <span class="highlight">ویژه</span></h2>
+                    <p class="text-muted">آنچه ما را از دیگران متمایز می‌کند</p>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="new-feature-card">
+                            <div class="new-feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3 class="new-feature-title">پایداردید 1776</h3>
+                            <p class="new-feature-desc">بیش از 1000+ کاربران این هفته استفاده کردند</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="new-feature-card">
+                            <div class="new-feature-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h3 class="new-feature-title">تضمینی</h3>
+                            <p class="new-feature-desc">تضمینی 100% کیفیت و بازگشت وجه</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="new-feature-card">
+                            <div class="new-feature-icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <h3 class="new-feature-title">پشتیبانی</h3>
+                            <p class="new-feature-desc">09934942150 - پاسخگویی 24 ساعته</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="new-feature-card">
+                            <div class="new-feature-icon">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <h3 class="new-feature-title">مشاوره</h3>
+                            <p class="new-feature-desc">پرسش و راهنمایی تخصصی قبل از خرید</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="new-feature-card">
+                            <div class="new-feature-icon">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                            <h3 class="new-feature-title">آیدیت</h3>
+                            <p class="new-feature-desc">بروزرسانی رایگان تمام محصولات</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="new-feature-card">
+                            <div class="new-feature-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <h3 class="new-feature-title">پرداخت</h3>
+                            <p class="new-feature-desc">درگاه‌های پرداخت امن و متنوع</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش دکمه‌های ناوبری -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="nav-buttons">
+                    <a href="#" class="nav-button" onclick="showPage('home')">خانه</a>
+                    <a href="#" class="nav-button" onclick="showPage('rubika-bots')">ربات‌های روبیکا</a>
+                    <a href="#" class="nav-button" onclick="showPage('shad-bots')">ربات‌های شاد</a>
+                    <a href="#" class="nav-button" onclick="showPage('uploader')">ربات آپلودر</a>
+                    <a href="#" class="nav-button" onclick="showPage('website')">طراحی سایت</a>
+                    <a href="#" class="nav-button" onclick="showPage('graphic')">طراحی گرافیک</a>
+                    <a href="#" class="nav-button" onclick="showPage('features-2030')">ویژگی‌های 2030</a>
+                    <a href="#" class="nav-button" onclick="showPage('contact')">تماس با ما</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ویژگی‌های 2030 -->
+        <section id="features-2030-preview" class="py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-title fw-bold">ویژگی‌های <span class="highlight">2030</span></h2>
+                    <p class="text-muted">آینده‌نگرانه و پیشرفته برای نیازهای فردا</p>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h3>هوش مصنوعی پیشرفته</h3>
+                            <p>ربات‌های مجهز به هوش مصنوعی نسل جدید برای تجربه‌ای بی‌نظیر</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <h3>ربات‌های خودآموز</h3>
+                            <p>یادگیری مستقل و تطبیق با نیازهای کاربران بدون نیاز به برنامه‌نویسی</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-vr-cardboard"></i>
+                            </div>
+                            <h3>واقعیت مجازی</h3>
+                            <p>پشتیبانی از محیط‌های VR برای تجربه‌های تعاملی جدید</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <a href="#" class="btn btn-primary" onclick="showPage('features-2030')">مشاهده همه ویژگی‌ها</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- صفحه ربات‌های روبیکا -->
+    <div id="rubika-bots" class="page">
+        <section class="py-5 rubika-bg">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-title fw-bold">ربات‌های <span class="highlight">روبیکا</span></h2>
+                    <p class="text-muted">حرفه‌ای‌ترین ربات‌ها برای پیام‌رسان روبیکا</p>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="modern-card">
+                            <img src="https://i.postimg.cc/HszvXnLM/Smart-Select-Chrome.jpg" class="modern-card-img" alt="ربات آپلودر">
+                            <div class="modern-card-body">
+                                <h3>سورس ربات اپلودر پیشرفته</h3>
+                                <p class="robot-description">ربات آپلودر با قابلیت فوروارد خودکار و آپلود فایل‌های تا 2 گیگابایت</p>
+                                <div class="robot-price">قیمت: 2,500,000 تومان</div>
+                                <a href="https://rubika.ir/hercul_h" class="btn btn-primary mt-3">خرید ربات</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="modern-card">
+                            <img src="https://i.postimg.cc/v8KjR5h8/In-Shot.jpg" class="modern-card-img" alt="ربات سین زن">
+                            <div class="modern-card-body">
+                                <h3>سورس ربات سین زن</h3>
+                                <p class="robot-description">ثبت لینکدونی، سین زدن در گروه و پیوی، تشخیص گروه های بسته، تنظیم زمان و تعداد سین</p>
+                                <div class="robot-price">قیمت: 700,000 تومان</div>
+                                <a href="https://rubika.ir/hercul_h" class="btn btn-primary mt-3">خرید ربات</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="modern-card">
+                            <img src="https://i.postimg.cc/Y0qVz3tY/In-Shot.jpg" class="modern-card-img" alt="ربات سرچ موزیک">
+                            <div class="modern-card-body">
+                                <h3>سورس ربات سرچ موزیک</h3>
+                                <p class="robot-description">سرعت بالا، استفاده از وب سرویس، جستجوی پیشرفته موزیک</p>
+                                <div class="robot-price">قیمت: 500,000 تومان</div>
+                                <a href="https://rubika.ir/hercul_h" class="btn btn-primary mt-3">خرید ربات</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="modern-card">
+                            <img src="https://i.postimg.cc/5tnZrTjj/In-Shot.jpg" class="modern-card-img" alt="ربات موزیکال">
+                            <div class="modern-card-body">
+                                <h3>سورس ربات موزیکال</h3>
+                                <p class="robot-description">پخش موزیک در ویسکال، قطع/وصل ویسکال، دانلود آهنگ با فوروارد</p>
+                                <div class="robot-price">قیمت: 550,000 تومان</div>
+                                <a href="https://rubika.ir/hercul_h" class="btn btn-primary mt-3">خرید ربات</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="modern-card">
+                            <img src="https://i.postimg.cc/y8b6CdfC/In-Shot.jpg" class="modern-card-img" alt="ربات بازی‌ها">
+                            <div class="modern-card-body">
+                                <h3>سورس ربات انواع بازی‌ها</h3>
+                                <p class="robot-description">بازی‌های تاس، اسلات ماشین، سنگ کاغذ قیچی، زوج و فرد، حدس اعداد<br>انتقال سکه با نام کاربری و ریپلای<br>نمایش موجودی<br>نمایش لیست کاربران<br>فعال و غیر فعال سازی بازی‌ها</p>
+                                <div class="robot-price">قیمت: 600,000 تومان</div>
+                                <a href="https://rubika.ir/hercul_h" class="btn btn-primary mt-3">خرید ربات</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="modern-card">
+                            <img src="https://i.postimg.cc/8P82Jh6K/In-Shot.jpg" class="modern-card-img" alt="ربات مدیریت گروه">
+                            <div class="modern-card-body">
+                                <h3>سورس ربات مدیریت گروه حرفه‌ای</h3>
+                                <p class="robot-description">مدیریت کامل گروه با تمام قابلیت‌های پیشرفته مدیریتی</p>
+                                <div class="robot-price">قیمت: 2,000,000 تومان</div>
+                                <a href="https://rubika.ir/hercul_h" class="btn btn-primary mt-3">خرید ربات</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="modern-card">
+                            <img src="https://i.postimg.cc/CxTQ5Y9W/In-Shot.jpg" class="modern-card-img" alt="ربات لوگو ساز">
+                            <div class="modern-card-body">
+                                <h3>سورس ربات لوگو ساز</h3>
+                                <p class="robot-description">طراحی لوگو با سرعت و کیفیت بالا، استفاده از وب سرویس<br>لوگو های متفاوت</p>
+                                <div class="robot-price">قیمت: 800,000 تومان</div>
+                                <a href="https://rubika.ir/hercul_h" class="btn btn-primary mt-3">خرید ربات</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="modern-card">
+                            <img src="https://i.postimg.cc/XvxHs5Xb/In-Shot.jpg" class="modern-card-img" alt="ربات مدیریت کانال">
+                            <div class="modern-card-body">
+                                <h3>سورس ربات مدیریت کانال</h3>
+                                <p class="robot-description">فعال و غیر فعال سازی اشتراک و روز اشتراک<br>تنظیم فرمت فایل<br>تنظیم نوع اپلود<br>سرعت 7مگابایت بر ثانیه<br>پنل کاربری حرفه ای<br>دانلود از منابع بیرونی (اینستاگرام/یوتیوب/آپارات)<br>اپلود همزمان 20 فایل<br>تنظیم کانال برای اپلود<br>تنظیم کانال برای دانلود<br>تنظیم اینکه در چه ساعتی از کجا تعدا کلیپ یا ویس یا هر چیزی دیگر دانلود شود یا کپی شود با کپشن یا حذف کپشن یا تنظیم کپشن و در کانال مورد نظر اپلود شود<br>تنظیم تعداد فرستاده<br>نمایش تمام پیام های فرستاده شود (کلیپ/ویس/عکس/آهنگ/و غیره)<br>تنظیم تعداد دانلود شونده ها<br>استفاده شود از وب سرویس<br>ارسال ها (کلیپ/دیالوگ/فال/بیوگرافی/آهنگ/ویس/پروفایل یا والیپر و..)<br>دانلود ها یا کپی متن(دانلود از وب سرویس یا کانال خود روبیکا)<br>حذف کپشن (کلیپ/آهنگ/ویس/پروفایل یا والیپر و...)<br>تنظیم کپشن برای تمام پیام ها</p>
+                                <div class="robot-price">قیمت: 3,000,000 تومان</div>
+                                <a href="https://rubika.ir/hercul_h" class="btn btn-primary mt-3">خرید ربات</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="modern-card">
+                            <img src="https://i.postimg.cc/rpxSGZ9H/Smart-Select-Chrome.jpg" class="modern-card-img" alt="ربات چت جی پی تی">
+                            <div class="modern-card-body">
+                                <h3>سورس ربات چت جی پی تی</h3>
+                                <p class="robot-description">چت هوشمند با هوش مصنوعی پیشرفته برای پاسخ به سوالات</p>
+                                <div class="robot-price">قیمت: 300,000 تومان</div>
+                                <a href="https://rubika.ir/hercul_h" class="btn btn-primary mt-3">خرید ربات</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- صفحه ربات‌های شاد -->
+    <div id="shad-bots" class="page">
+        <section class="py-5 shad-bg">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-title fw-bold">ربات‌های <span class="highlight">شاد</span></h2>
+                    <p class="text-muted">بهترین ربات‌های آموزشی و سرگرمی برای پیام‌رسان شاد</p>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="modern-card">
+                            <img src="https://i.postimg.cc/Y0qVz3tY/In-Shot.jpg" class="modern-card-img" alt="ربات سرچ موزیک">
+                            <div class="modern-card-body">
+                                <h3>سورس ربات سرچ موزیک</h3>
+                                <p class="robot-description">سرعت بالا، استفاده از وب سرویس، جستجوی پیشرفته موزیک</p>
+                                <div class="robot-price">قیمت: 500,000 تومان</div>
+                                <a href="https://rubika.ir/hercul_h" class="btn btn-primary mt-3">خرید ربات</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="modern-card">
+                            <img src="https://i.postimg.cc/5tnZrTjj/In-Shot.jpg" class="modern-card-img" alt="ربات موزیکال">
+                            <div class="modern-card-body">
+                                <h3>سورس ربات موزیکال</h3>
+                                <p class="robot-description">پخش موزیک در ویسکال، قطع/وصل ویسکال، دانلود آهنگ با فوروارد</p>
+                                <div class="robot-price">قیمت: 550,000 تومان</div>
+                                <a href="https://rubika.ir/hercul_h" class="btn btn-primary mt-3">خرید ربات</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="modern-card">
+                            <img src="https://i.postimg.cc/v8KjR5h8/In-Shot.jpg" class="modern-card-img" alt="ربات سین زن">
+                            <div class="modern-card-body">
+                                <h3>سورس ربات سین زن</h3>
+                                <p class="robot-description">ثبت لینکدونی، سین زدن در گروه و پیوی، تشخیص گروه های بسته، تنظیم زمان و تعداد سین</p>
+                                <div class="robot-price">قیمت: 700,000 تومان</div>
+                                <a href="https://rubika.ir/hercul_h" class="btn btn-primary mt-3">خرید ربات</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="modern-card">
+                            <img src="https://i.postimg.cc/y8b6CdfC/In-Shot.jpg" class="modern-card-img" alt="ربات بازی‌ها">
+                            <div class="modern-card-body">
+                                <h3>سورس ربات انواع بازی‌ها</h3>
+                                <p class="robot-description">بازی‌های تاس، اسلات ماشین، سنگ کاغذ قیچی، زوج و فرد، حدس اعداد</p>
+                                <div class="robot-price">قیمت: 600,000 تومان</div>
+                                <a href="https://rubika.ir/hercul_h" class="btn btn-primary mt-3">خرید ربات</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="modern-card">
+                            <img src="https://i.postimg.cc/CxTQ5Y9W/In-Shot.jpg" class="modern-card-img" alt="ربات لوگو ساز">
+                            <div class="modern-card-body">
+                                <h3>سورس ربات لوگو ساز</h3>
+                                <p class="robot-description">طراحی لوگو با سرعت و کیفیت بالا، استفاده از وب سرویس</p>
+                                <div class="robot-price">قیمت: 800,000 تومان</div>
+                                <a href="https://rubika.ir/hercul_h" class="btn btn-primary mt-3">خرید ربات</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="modern-card">
+                            <img src="https://i.postimg.cc/8P82Jh6K/In-Shot.jpg" class="modern-card-img" alt="ربات مدیریت گروه">
+                            <div class="modern-card-body">
+                                <h3>سورس ربات مدیریت گروه</h3>
+                                <p class="robot-description">مدیریت حرفه‌ای گروه‌ها با قابلیت‌های پیشرفته</p>
+                                <div class="robot-price">قیمت: 1,500,000 تومان</div>
+                                <a href="https://rubika.ir/hercul_h" class="btn btn-primary mt-3">خرید ربات</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="modern-card">
+                            <img src="https://i.postimg.cc/rpxSGZ9H/Smart-Select-Chrome.jpg" class="modern-card-img" alt="ربات چت جی پی تی">
+                            <div class="modern-card-body">
+                                <h3>سورس ربات چت جی پی تی</h3>
+                                <p class="robot-description">چت هوشمند با هوش مصنوعی پیشرفته برای پاسخ به سوالات</p>
+                                <div class="robot-price">قیمت: 300,000 تومان</div>
+                                <a href="https://rubika.ir/hercul_h" class="btn btn-primary mt-3">خرید ربات</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="modern-card">
+                            <img src="https://i.postimg.cc/bJP1m0Cw/Smart-Select-Chrome.jpg" class="modern-card-img" alt="ربات آموزشی">
+                            <div class="modern-card-body">
+                                <h3>سورس ربات آموزشی</h3>
+                                <p class="robot-description">آموزش دروس مختلف با روش‌های تعاملی و جذاب</p>
+                                <div class="robot-price">قیمت: 500,000 تومان</div>
+                                <a href="https://rubika.ir/hercul_h" class="btn btn-primary mt-3">خرید ربات</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="modern-card">
+                            <img src="https://i.postimg.cc/XvxHs5Xb/In-Shot.jpg" class="modern-card-img" alt="ربات مدیریت کانال">
+                            <div class="modern-card-body">
+                                <h3>سورس ربات مدیریت کانال</h3>
+                                <p class="robot-description">مدیریت حرفه‌ای کانال‌ها با قابلیت‌های پیشرفته</p>
+                                <div class="robot-price">قیمت: 2,500,000 تومان</div>
+                                <a href="https://rubika.ir/hercul_h" class="btn btn-primary mt-3">خرید ربات</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- صفحه ربات آپلودر -->
+    <div id="uploader" class="page">
+        <section class="py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-title fw-bold">ربات <span class="highlight">آپلودر روبیکا</span></h2>
+                    <p class="text-muted">پرقدرت‌ترین ربات آپلودر با سرعت ۷ مگابایت بر ثانیه</p>
+                </div>
+                
+                <div class="row align-items-center mb-5">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <h3 class="fw-bold mb-3">ویژگی‌های منحصر به فرد</h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> سرعت آپلود تا ۷ مگابایت بر ثانیه</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> پشتیبانی از فایل‌های تا حجم ۲ گیگابایت</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> امکان دانلود از یوتیوب، آپارات و اینستاگرام</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> تنظیم کپشن و نام فایل به صورت خودکار</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> پنل مدیریت کاربران پیشرفته</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> پشتیبانی 24 ساعته و 7 روز هفته</li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-6">
+                        <img src="https://i.postimg.cc/HszvXnLM/Smart-Select-Chrome.jpg" class="img-fluid rounded floating" alt="ربات آپلودر">
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <h3 class="section-title fw-bold mb-4">پلن‌های اشتراک ربات آپلودر</h3>
+                </div>
+                
+                <div class="row justify-content-center">
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="pricing-card">
+                            <div class="pricing-header">
+                                <h4 class="fw-bold">پلن هفتگی</h4>
+                                <div class="pricing-price">300,000 تومان</div>
+                                <p class="mb-0">7 روز استفاده</p>
+                            </div>
+                            <div class="pricing-features">
+                                <ul class="list-unstyled">
+                                    <li class="mb-2">سرعت ۵ مگابایت بر ثانیه</li>
+                                    <li class="mb-2">دانلود از یوتیوب و آپارات</li>
+                                    <li class="mb-2">آپلود فایل و رسانه</li>
+                                    <li class="mb-2">تنظیم کپشن و نام فایل</li>
+                                    <li class="mb-2 text-muted">دانلود از اینستاگرام</li>
+                                    <li class="mb-2 text-muted">پنل مدیریت کاربران</li>
+                                </ul>
+                            </div>
+                            <div class="card-footer bg-white border-0 text-center py-3">
+                                <a href="https://rubika.ir/hercul_h" class="btn btn-primary">خرید از طریق روبیکا</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="pricing-card">
+                            <div class="pricing-header">
+                                <h4 class="fw-bold">پلن ماهانه</h4>
+                                <div class="pricing-price">800,000 تومان</div>
+                                <p class="mb-0">30 روز استفاده</p>
+                            </div>
+                            <div class="pricing-features">
+                                <ul class="list-unstyled">
+                                    <li class="mb-2">سرعت ۷ مگابایت بر ثانیه</li>
+                                    <li class="mb-2">دانلود از یوتیوب و آپارات</li>
+                                    <li class="mb-2">دانلود از اینستاگرام</li>
+                                    <li class="mb-2">آپلود فایل و رسانه</li>
+                                    <li class="mb-2">تنظیم کپشن و نام فایل</li>
+                                    <li class="mb-2">پنل مدیریت کاربران</li>
+                                </ul>
+                            </div>
+                            <div class="card-footer bg-white border-0 text-center py-3">
+                                <a href="https://rubika.ir/hercul_h" class="btn btn-primary">خرید از طریق روبیکا</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="pricing-card">
+                            <div class="pricing-header">
+                                <h4 class="fw-bold">پلن یک ساله</h4>
+                                <div class="pricing-price">7,000,000 تومان</div>
+                                <p class="mb-0">365 روز استفاده</p>
+                            </div>
+                            <div class="pricing-features">
+                                <ul class="list-unstyled">
+                                    <li class="mb-2">سرعت ۷ مگابایت بر ثانیه</li>
+                                    <li class="mb-2">دانلود از تمام پلتفرم‌ها</li>
+                                    <li class="mb-2">آپلود تمام فایل‌ها</li>
+                                    <li class="mb-2">تنظیمات پیشرفته</li>
+                                    <li class="mb-2">پنل مدیریت کامل</li>
+                                    <li class="mb-2">پشتیبانی VIP</li>
+                                </ul>
+                            </div>
+                            <div class="card-footer bg-white border-0 text-center py-3">
+                                <a href="https://rubika.ir/hercul_h" class="btn btn-primary">خرید از طریق روبیکا</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- صفحه طراحی سایت -->
+    <div id="website" class="page">
+        <section class="py-5 website-bg">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-title fw-bold">خدمات <span class="highlight">طراحی سایت</span></h2>
+                    <p class="text-muted">طراحی حرفه‌ای وبسایت با جدیدترین تکنولوژی‌ها</p>
+                </div>
+                
+                <div class="row align-items-center mb-5">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <h3 class="fw-bold mb-3">چرا طراحی سایت با ما؟</h3>
+                        <p class="lead">ما با استفاده از جدیدترین تکنولوژی‌های روز دنیا، وبسایت‌هایی زیبا، کاربردی و بهینه‌شده برای موتورهای جستجو طراحی می‌کنیم.</p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> طراحی کاملاً واکنشگرا (Responsive)</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> بهینه‌سازی برای موتورهای جستجو (SEO)</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> استفاده از جدیدترین فریمورک‌ها</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> رابط کاربری مدرن و کاربرپسند</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> پشتیبانی و نگهداری پس از تحویل</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> تحویل سریع و با کیفیت</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary mt-3" onclick="showPage('contact')">درخواست طراحی سایت</a>
+                    </div>
+                    <div class="col-lg-6">
+                        <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="img-fluid rounded floating" alt="طراحی سایت">
+                    </div>
+                </div>
+                
+                <div class="text-center mb-5">
+                    <h3 class="section-title fw-bold">نمونه کارهای <span class="highlight">طراحی سایت</span></h3>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="modern-card">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="modern-card-img" alt="نمونه کار 1">
+                            <div class="modern-card-body">
+                                <h3>وبسایت فروشگاهی</h3>
+                                <p>طراحی کامل فروشگاه اینترنتی با امکانات پیشرفته</p>
+                                <a href="#" class="btn btn-outline-primary">مشاهده دمو</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="modern-card">
+                            <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="modern-card-img" alt="نمونه کار 2">
+                            <div class="modern-card-body">
+                                <h3>وبسایت شرکتی</h3>
+                                <p>طراحی حرفه‌ای سایت معرفی شرکت و خدمات</p>
+                                <a href="#" class="btn btn-outline-primary">مشاهده دمو</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="modern-card">
+                            <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="modern-card-img" alt="نمونه کار 3">
+                            <div class="modern-card-body">
+                                <h3>وبسایت شخصی</h3>
+                                <p>طراحی خلاقانه و منحصر به فرد برای افراد</p>
+                                <a href="#" class="btn btn-outline-primary">مشاهده دمو</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- صفحه طراحی گرافیک -->
+    <div id="graphic" class="page">
+        <section class="py-5 graphic-bg">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-title fw-bold">خدمات <span class="highlight">طراحی گرافیک</span></h2>
+                    <p class="text-muted">طراحی خلاقانه و حرفه‌ای برای برند شما</p>
+                </div>
+                
+                <div class="row align-items-center mb-5">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <h3 class="fw-bold mb-3">طراحی گرافیک اختصاصی</h3>
+                        <p class="lead">ما با خلاقیت و تخصص، طرح‌هایی منحصر به فرد برای برند شما ایجاد می‌کنیم که در ذهن مخاطبان ماندگار شود.</p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> طراحی لوگو و هویت بصری</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> طراحی بنر و پوستر تبلیغاتی</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> طراحی رابط کاربری (UI/UX)</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> طراحی کارت ویزیت و سربرگ</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> طراحی اینفوگرافیک و محتوای بصری</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> طراحی پست‌های شبکه‌های اجتماعی</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary mt-3" onclick="showPage('contact')">درخواست طراحی گرافیک</a>
+                    </div>
+                    <div class="col-lg-6">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="img-fluid rounded floating" alt="طراحی گرافیک">
+                    </div>
+                </div>
+                
+                <div class="text-center mb-5">
+                    <h3 class="section-title fw-bold">نمونه کارهای <span class="highlight">طراحی گرافیک</span></h3>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="modern-card">
+                            <img src="https://images.unsplash.com/photo-1611162616475-46b635cb6868?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="modern-card-img" alt="نمونه کار 1">
+                            <div class="modern-card-body">
+                                <h3>طراحی لوگو</h3>
+                                <p>طراحی لوگوهای منحصر به فرد و ماندگار</p>
+                                <a href="#" class="btn btn-outline-primary">مشاهده نمونه‌ها</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="modern-card">
+                            <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="modern-card-img" alt="نمونه کار 2">
+                            <div class="modern-card-body">
+                                <h3>طراحی بنر تبلیغاتی</h3>
+                                <p>بنرهای جذاب و تاثیرگذار برای تبلیغات</p>
+                                <a href="#" class="btn btn-outline-primary">مشاهده نمونه‌ها</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="modern-card">
+                            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="modern-card-img" alt="نمونه کار 3">
+                            <div class="modern-card-body">
+                                <h3>طراحی رابط کاربری</h3>
+                                <p>رابط کاربری زیبا و کاربرپسند برای اپلیکیشن‌ها</p>
+                                <a href="#" class="btn btn-outline-primary">مشاهده نمونه‌ها</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- صفحه ویژگی‌های 2030 -->
+    <div id="features-2030" class="page">
+        <section class="feature-2030">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold text-white">ویژگی‌های <span class="highlight">2030</span></h2>
+                    <p class="text-white-50">آینده‌نگرانه و پیشرفته برای نیازهای فردا</p>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-2030-item">
+                            <div class="feature-2030-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h3 class="text-white">هوش مصنوعی پیشرفته</h3>
+                            <p class="text-white-50">ربات‌های مجهز به هوش مصنوعی نسل جدید برای تجربه‌ای بی‌نظیر و تعامل طبیعی با کاربران</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-2030-item">
+                            <div class="feature-2030-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <h3 class="text-white">ربات‌های خودآموز</h3>
+                            <p class="text-white-50">یادگیری مستقل و تطبیق با نیازهای کاربران بدون نیاز به برنامه‌نویسی یا تغییر کد</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-2030-item">
+                            <div class="feature-2030-icon">
+                                <i class="fas fa-vr-cardboard"></i>
+                            </div>
+                            <h3 class="text-white">واقعیت مجازی</h3>
+                            <p class="text-white-50">پشتیبانی از محیط‌های VR برای تجربه‌های تعاملی جدید در آموزش و سرگرمی</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-2030-item">
+                            <div class="feature-2030-icon">
+                                <i class="fas fa-language"></i>
+                            </div>
+                            <h3 class="text-white">ترجمه زنده</h3>
+                            <p class="text-white-50">ترجمه همزمان مکالمات با دقت بالا و پشتیبانی از تمام زبان‌های زنده دنیا</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-2030-item">
+                            <div class="feature-2030-icon">
+                                <i class="fas fa-chart-network"></i>
+                            </div>
+                            <h3 class="text-white">شبکه عصبی توزیع‌شده</h3>
+                            <p class="text-white-50">استفاده از قدرت پردازشی توزیع‌شده برای پردازش سریع‌تر و دقیق‌تر داده‌ها</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-2030-item">
+                            <div class="feature-2030-icon">
+                                <i class="fas fa-fingerprint"></i>
+                            </div>
+                            <h3 class="text-white">امنیت کوانتومی</h3>
+                            <p class="text-white-50">استفاده از الگوریتم‌های رمزنگاری کوانتومی برای امنیت بی‌نظیر داده‌ها</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-2030-item">
+                            <div class="feature-2030-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <h3 class="text-white">ذخیره‌سازی ابری پیشرفته</h3>
+                            <p class="text-white-50">پشتیبانی از فایل‌های تا 10 ترابایت با سرعت آپلود فوق‌العاده</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-2030-item">
+                            <div class="feature-2030-icon">
+                                <i class="fas fa-user-astronaut"></i>
+                            </div>
+                            <h3 class="text-white">دستیار هوشمند شخصی</h3>
+                            <p class="text-white-50">دستیاری که شما را می‌شناسد و پیشنهادات شخصی‌سازی شده ارائه می‌دهد</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-2030-item">
+                            <div class="feature-2030-icon">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <h3 class="text-white">اتصال چندرسانه‌ای</h3>
+                            <p class="text-white-50">ارتباط یکپارچه بین تمام دستگاه‌ها و پلتفرم‌های دیجیتال شما</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-5">
+                    <a href="#" class="btn btn-light" onclick="showPage('contact')">سفارش ربات آینده‌نگر</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- صفحه تماس با ما -->
+    <div id="contact" class="page">
+        <section class="py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-title fw-bold">تماس با <span class="highlight">ما</span></h2>
+                    <p class="text-muted">برای خرید و پشتیبانی با ما در ارتباط باشید</p>
+                </div>
+                
+                <div class="row">
+                    <div class="col-lg-6 mb-4">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <h3>شماره تماس</h3>
+                            <p>09934942150</p>
+                            <a href="tel:09934942150" class="btn btn-outline-primary">تماس بگیرید</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-4">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fab fa-telegram"></i>
+                            </div>
+                            <h3>تلگرام</h3>
+                            <p>@hercul_h</p>
+                            <a href="https://t.me/hercul_h" target="_blank" class="btn btn-outline-primary">ارسال پیام</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-4">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fab fa-rubika"></i>
+                            </div>
+                            <h3>روبیکا</h3>
+                            <p>@hercul_h</p>
+                            <a href="https://rubika.ir/hercul_h" target="_blank" class="btn btn-outline-primary">ارسال پیام</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-4">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <h3>ایمیل</h3>
+                            <p>abasmiry747@gmail.com</p>
+                            <a href="mailto:abasmiry747@gmail.com" class="btn btn-outline-primary">ارسال ایمیل</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- فرم تماس -->
+                <div class="row mt-5">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="card shadow">
+                            <div class="card-body p-5">
+                                <h3 class="text-center mb-4">فرم تماس با ما</h3>
+                                <form id="contactForm">
+                                    <div class="mb-3">
+                                        <label for="name" class="form-label">نام کامل</label>
+                                        <input type="text" class="form-control" id="name" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">آدرس ایمیل</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="phone" class="form-label">شماره تماس</label>
+                                        <input type="tel" class="form-control" id="phone">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="subject" class="form-label">موضوع</label>
+                                        <select class="form-select" id="subject" required>
+                                            <option value="" selected disabled>انتخاب کنید</option>
+                                            <option value="rubika">ربات‌های روبیکا</option>
+                                            <option value="shad">ربات‌های شاد</option>
+                                            <option value="uploader">ربات آپلودر</option>
+                                            <option value="website">طراحی سایت</option>
+                                            <option value="graphic">طراحی گرافیک</option>
+                                            <option value="support">پشتیبانی</option>
+                                            <option value="other">سایر</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="message" class="form-label">پیام شما</label>
+                                        <textarea class="form-control" id="message" rows="5" required></textarea>
+                                    </div>
+                                    <div class="text-center">
+                                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                                            <span id="submitText">ارسال پیام</span>
+                                            <span class="loading-spinner" id="loadingSpinner"></span>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- صفحه ورود -->
+    <div id="login" class="page">
+        <section class="py-5">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <div class="login-form">
+                            <h2 class="form-title">ورود به حساب کاربری</h2>
+                            <form id="loginForm">
+                                <div class="mb-3">
+                                    <label for="loginEmail" class="form-label">آدرس ایمیل</label>
+                                    <input type="email" class="form-control" id="loginEmail" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="loginPassword" class="form-label">رمز عبور</label>
+                                    <input type="password" class="form-control" id="loginPassword" required>
+                                </div>
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" id="rememberMe">
+                                    <label class="form-check-label" for="rememberMe">مرا به خاطر بسپار</label>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">ورود</button>
+                            </form>
+                            <div class="form-footer">
+                                <p>حساب کاربری ندارید؟ <a href="#" class="form-switch" onclick="showPage('register')">ثبت نام کنید</a></p>
+                                <p><a href="#" onclick="showChatbotMessage('برای بازیابی رمز عبور لطفاً با پشتیبانی تماس بگیرید: 09934942150')">فراموشی رمز عبور</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- صفحه ثبت نام -->
+    <div id="register" class="page">
+        <section class="py-5">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <div class="register-form">
+                            <h2 class="form-title">ثبت نام جدید</h2>
+                            <form id="registerForm">
+                                <div class="mb-3">
+                                    <label for="regName" class="form-label">نام کامل</label>
+                                    <input type="text" class="form-control" id="regName" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="regUsername" class="form-label">نام کاربری</label>
+                                    <input type="text" class="form-control" id="regUsername" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="regEmail" class="form-label">آدرس ایمیل</label>
+                                    <input type="email" class="form-control" id="regEmail" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="regPhone" class="form-label">شماره تماس</label>
+                                    <input type="tel" class="form-control" id="regPhone">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="regPassword" class="form-label">رمز عبور</label>
+                                    <input type="password" class="form-control" id="regPassword" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="regConfirmPassword" class="form-label">تکرار رمز عبور</label>
+                                    <input type="password" class="form-control" id="regConfirmPassword" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">ثبت نام</button>
+                            </form>
+                            <div class="form-footer">
+                                <p>قبلاً ثبت نام کرده‌اید؟ <a href="#" class="form-switch" onclick="showPage('login')">وارد شوید</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- صفحه پروفایل کاربر -->
+    <div id="user-profile" class="page">
+        <section class="py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="user-panel text-center">
+                            <div class="avatar-upload">
+                                <div class="avatar-preview">
+                                    <img src="https://via.placeholder.com/150" class="user-avatar" id="avatarPreview" alt="پروفایل کاربر">
+                                </div>
+                                <div class="avatar-edit">
+                                    <input type="file" id="avatarUpload" accept=".png, .jpg, .jpeg">
+                                    <label for="avatarUpload"><i class="fas fa-pencil-alt"></i></label>
+                                </div>
+                            </div>
+                            <h3 id="profileUsername">نام کاربری</h3>
+                            <p id="profileEmail">ایمیل کاربر</p>
+                            <p id="profilePhone">شماره تماس</p>
+                            <button class="btn btn-outline-primary mt-3" onclick="showPage('user-messages')">مشاهده پیام‌ها</button>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="user-panel">
+                            <h3>اطلاعات شخصی</h3>
+                            <form id="profileForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="profileName" class="form-label">نام کامل</label>
+                                        <input type="text" class="form-control" id="profileName">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="profileUsername" class="form-label">نام کاربری</label>
+                                        <input type="text" class="form-control" id="profileUsername" disabled>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="profileEmailInput" class="form-label">آدرس ایمیل</label>
+                                    <input type="email" class="form-control" id="profileEmailInput">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="profilePhoneInput" class="form-label">شماره تماس</label>
+                                    <input type="tel" class="form-control" id="profilePhoneInput">
+                                </div>
+                                <button type="submit" class="btn btn-primary">ذخیره تغییرات</button>
+                            </form>
+                            
+                            <hr class="my-4">
+                            
+                            <h3>تغییر رمز عبور</h3>
+                            <form id="passwordForm">
+                                <div class="mb-3">
+                                    <label for="currentPassword" class="form-label">رمز عبور فعلی</label>
+                                    <input type="password" class="form-control" id="currentPassword">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="newPassword" class="form-label">رمز عبور جدید</label>
+                                    <input type="password" class="form-control" id="newPassword">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="confirmNewPassword" class="form-label">تکرار رمز عبور جدید</label>
+                                    <input type="password" class="form-control" id="confirmNewPassword">
+                                </div>
+                                <button type="submit" class="btn btn-primary">تغییر رمز عبور</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- صفحه پیام‌های کاربر -->
+    <div id="user-messages" class="page">
+        <section class="py-5">
+            <div class="container">
+                <div class="user-panel">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3>پیام‌های شما</h3>
+                        <button class="btn btn-primary" onclick="showPage('contact')">ارسال پیام جدید</button>
+                    </div>
+                    
+                    <div class="user-messages" id="messagesContainer">
+                        <!-- پیام‌ها در اینجا نمایش داده می‌شوند -->
+                        <div class="message-item">
+                            <div class="d-flex justify-content-between">
+                                <span class="message-from">پشتیبانی مارکت بات پلاس</span>
+                                <span class="message-time">2 ساعت پیش</span>
+                            </div>
+                            <div class="message-content">
+                                سلام، پیام شما دریافت شد. به زودی با شما تماس خواهیم گرفت.
+                            </div>
+                        </div>
+                        
+                        <div class="message-item">
+                            <div class="d-flex justify-content-between">
+                                <span class="message-from">مدیریت</span>
+                                <span class="message-time">3 روز پیش</span>
+                            </div>
+                            <div class="message-content">
+                                سفارش شما با موفقیت ثبت شد. کد پیگیری: MPB-2023-4567
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- پاورقی -->
+    <footer>
+        <div class="container">
+            <div class="social-icons">
+                <a href="https://t.me/hercul_h" target="_blank" class="social-icon"><i class="fab fa-telegram"></i></a>
+                <a href="https://rubika.ir/hercul_h" target="_blank" class="social-icon"><i class="fab fa-rubika"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/989934942150" target="_blank" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p class="text-center mb-0">تمامی حقوق برای مارکت بات پلاس محفوظ است © 1403</p>
+        </div>
+    </footer>
+
+    <!-- دکمه بازگشت به بالا -->
+    <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- دکمه تماس سریع -->
+    <a href="#" class="fab" onclick="showPage('contact')"><i class="fas fa-headset"></i></a>
+
+    <!-- چت بات هوش مصنوعی پیشرفته -->
+    <div class="ai-chatbot">
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <h5 class="mb-0">چت بات هوشمند پشتیبانی</h5>
+                <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            </div>
+            <div class="chatbot-body" id="chatbotBody">
+                <div class="chatbot-message bot-message">
+                    سلام! 👋 من چت بات هوشمند پشتیبانی هستم. چطور می‌توانم به شما کمک کنم؟
+                </div>
+            </div>
+            <div class="chatbot-footer">
+                <div class="input-group">
+                    <input type="text" class="form-control" id="chatbotInput" placeholder="پیام خود را بنویسید...">
+                    <button class="btn btn-primary" id="chatbotSend"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <button class="chatbot-btn" id="chatbotBtn">
+            <i class="fas fa-robot"></i>
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        // مدیریت نمایش صفحات
+        function showPage(pageId) {
+            // مخفی کردن همه صفحات
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // نمایش صفحه مورد نظر
+            document.getElementById(pageId).classList.add('active');
+            
+            // اسکرول به بالای صفحه
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+            
+            // به‌روزرسانی وضعیت فعال منو
+            document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('onclick') === `showPage('${pageId}')`) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // اگر صفحه پیام‌ها نمایش داده شد، پیام‌ها را به عنوان خوانده شده علامت بزن
+            if (pageId === 'user-messages') {
+                markMessagesAsRead();
+            }
+            
+            return false;
+        }
+
+        // اسکرول نرم برای لینک‌های داخلی
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // متن‌های چرخشی
+        let currentText = 0;
+        const texts = document.querySelectorAll('.rotating-text');
+        
+        function rotateTexts() {
+            texts.forEach(text => text.classList.remove('active'));
+            currentText = (currentText + 1) % texts.length;
+            texts[currentText].classList.add('active');
+        }
+        
+        setInterval(rotateTexts, 3000);
+
+        // تصاویر چرخشی
+        let currentImage = 0;
+        const images = document.querySelectorAll('.rotating-image');
+        
+        function rotateImages() {
+            images.forEach(image => image.classList.remove('active'));
+            currentImage = (currentImage + 1) % images.length;
+            images[currentImage].classList.add('active');
+        }
+        
+        setInterval(rotateImages, 3000);
+
+        // چت بات پیشرفته
+        const chatbotBtn = document.getElementById('chatbotBtn');
+        const chatbotWindow = document.getElementById('chatbotWindow');
+        const chatbotBody = document.getElementById('chatbotBody');
+        const chatbotInput = document.getElementById('chatbotInput');
+        const chatbotSend = document.getElementById('chatbotSend');
+        const typingIndicator = document.getElementById('typingIndicator');
+        
+        chatbotBtn.addEventListener('click', () => {
+            chatbotWindow.classList.toggle('active');
+        });
+        
+        chatbotSend.addEventListener('click', sendMessage);
+        chatbotInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+        
+        async function sendMessage() {
+            const message = chatbotInput.value.trim();
+            if (message === '') return;
+            
+            // نمایش پیام کاربر
+            const userMessage = document.createElement('div');
+            userMessage.className = 'chatbot-message user-message';
+            userMessage.textContent = message;
+            chatbotBody.appendChild(userMessage);
+            
+            // پاک کردن فیلد ورودی
+            chatbotInput.value = '';
+            
+            // اسکرول به پایین
+            chatbotBody.scrollTop = chatbotBody.scrollHeight;
+            
+            // نمایش نشانگر تایپ
+            typingIndicator.style.display = 'flex';
+            
+            try {
+                // شبیه‌سازی تاخیر شبکه
+                await new Promise(resolve => setTimeout(resolve, 1000 + Math.random() * 2000));
+                
+                // دریافت پاسخ از هوش مصنوعی
+                const botResponse = await getAIResponse(message);
+                
+                // مخفی کردن نشانگر تایپ
+                typingIndicator.style.display = 'none';
+                
+                // نمایش پاسخ ربات
+                const botMessage = document.createElement('div');
+                botMessage.className = 'chatbot-message bot-message';
+                botMessage.innerHTML = botResponse;
+                chatbotBody.appendChild(botMessage);
+                chatbotBody.scrollTop = chatbotBody.scrollHeight;
+            } catch (error) {
+                console.error('Error getting AI response:', error);
+                typingIndicator.style.display = 'none';
+                
+                const errorMessage = document.createElement('div');
+                errorMessage.className = 'chatbot-message bot-message';
+                errorMessage.textContent = 'متأسفانه در ارتباط با سرور مشکلی پیش آمده. لطفاً دوباره تلاش کنید.';
+                chatbotBody.appendChild(errorMessage);
+                chatbotBody.scrollTop = chatbotBody.scrollHeight;
+            }
+        }
+        
+        // تابع شبیه‌سازی شده برای دریافت پاسخ از هوش مصنوعی
+        async function getAIResponse(message) {
+            // در حالت واقعی اینجا باید به API هوش مصنوعی متصل شوید
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('سلام') || lowerMessage.includes('hi') || lowerMessage.includes('hello')) {
+                return 'سلام! 👋 من چت بات هوشمند پشتیبانی هستم. چطور می‌توانم به شما کمک کنم؟';
+            } else if (lowerMessage.includes('قیمت') || lowerMessage.includes('هزینه')) {
+                return 'قیمت ربات‌ها بسته به نوع و قابلیت‌های آنها متفاوت است:<br>' +
+                       '- ربات آپلودر: از 300,000 تومان<br>' +
+                       '- ربات شاد: از 400,000 تومان<br>' +
+                       '- ربات روبیکا: از 200,000 تومان<br>' +
+                       'برای اطلاعات دقیق‌تر لطفاً محصول مورد نظر خود را مشخص کنید.';
+            } else if (lowerMessage.includes('آپلودر') || lowerMessage.includes('uploader')) {
+                return 'ربات آپلودر ما دارای ویژگی‌های زیر است:<br>' +
+                       '- سرعت آپلود تا 7 مگابایت بر ثانیه<br>' +
+                       '- پشتیبانی از فایل‌های تا 2 گیگابایت<br>' +
+                       '- امکان تنظیم کپشن و نام فایل<br>' +
+                       '- پنل مدیریت پیشرفته<br>' +
+                       'برای خرید به بخش <a href="#" onclick="showPage(\'uploader\')" style="color: var(--primary-color);">ربات آپلودر</a> مراجعه کنید.';
+            } else if (lowerMessage.includes('سایت') || lowerMessage.includes('website')) {
+                return 'خدمات طراحی سایت ما شامل:<br>' +
+                       '- طراحی کاملاً واکنشگرا (Responsive)<br>' +
+                       '- بهینه‌سازی برای موتورهای جستجو (SEO)<br>' +
+                       '- پنل مدیریت محتوا (CMS)<br>' +
+                       '- طراحی UI/UX حرفه‌ای<br>' +
+                       'برای مشاوره رایگان با شماره <strong>09934942150</strong> تماس بگیرید یا به بخش <a href="#" onclick="showPage(\'website\')" style="color: var(--primary-color);">طراحی سایت</a> مراجعه کنید.';
+            } else if (lowerMessage.includes('گرافیک') || lowerMessage.includes('graphic')) {
+                return 'خدمات طراحی گرافیک ما شامل:<br>' +
+                       '- طراحی لوگو و هویت بصری<br>' +
+                       '- طراحی بنر و پوستر تبلیغاتی<br>' +
+                       '- طراحی رابط کاربری (UI/UX)<br>' +
+                       '- طراحی کارت ویزیت و سربرگ<br>' +
+                       'برای مشاهده نمونه کارها به بخش <a href="#" onclick="showPage(\'graphic\')" style="color: var(--primary-color);">طراحی گرافیک</a> مراجعه کنید.';
+            } else if (lowerMessage.includes('مشاوره') || lowerMessage.includes('consult')) {
+                return 'برای دریافت مشاوره رایگان می‌توانید از یکی از روش‌های زیر استفاده کنید:<br>' +
+                       '- تماس تلفنی: 09934942150<br>' +
+                       '- تلگرام: <a href="https://t.me/hercul_h" target="_blank" style="color: var(--primary-color);">@hercul_h</a><br>' +
+                       '- روبیکا: <a href="https://rubika.ir/hercul_h" target="_blank" style="color: var(--primary-color);">@hercul_h</a>';
+            } else if (lowerMessage.includes('تشکر') || lowerMessage.includes('ممنون')) {
+                return 'خوشحالیم که توانسته‌ایم خدمت شما باشیم. 😊<br>اگر سوال دیگری دارید خوشحال می‌شوم کمک کنم.';
+            } else if (lowerMessage.includes('ساعات کاری') || lowerMessage.includes('زمان پاسخگویی')) {
+                return 'پشتیبانی ما به صورت 24 ساعته و 7 روز هفته آماده خدمت‌رسانی به شماست.<br>' +
+                       'می‌توانید از طریق:<br>' +
+                       '- چت آنلاین (همین پنجره)<br>' +
+                       '- تماس تلفنی: 09934942150<br>' +
+                       '- پیام رسان‌ها: تلگرام و روبیکا<br>' +
+                       'با ما در ارتباط باشید.';
+            } else if (lowerMessage.includes('پرداخت') || lowerMessage.includes('خرید')) {
+                return 'روش‌های پرداخت:<br>' +
+                       '- پرداخت آنلاین (درگاه بانکی)<br>' +
+                       '- پرداخت از طریق کیف پول الکترونیکی<br>' +
+                       '- پرداخت کارت به کارت<br>' +
+                       'پس از انتخاب محصول، راهنمای پرداخت برای شما نمایش داده خواهد شد.';
+            } else if (lowerMessage.includes('2030')) {
+                return 'ویژگی‌های 2030 ما شامل تکنولوژی‌های پیشرفته آینده است:<br>' +
+                       '- هوش مصنوعی پیشرفته<br>' +
+                       '- ربات‌های خودآموز<br>' +
+                       '- واقعیت مجازی<br>' +
+                       '- امنیت کوانتومی<br>' +
+                       'برای اطلاعات بیشتر به بخش <a href="#" onclick="showPage(\'features-2030\')" style="color: var(--primary-color);">ویژگی‌های 2030</a> مراجعه کنید.';
+            } else {
+                // اگر سوال تشخیص داده نشد
+                const fallbackResponses = [
+                    "لطفاً سوال خود را با جزییات بیشتری مطرح کنید تا بتوانم بهتر کمک کنم.",
+                    "متأسفانه سوال شما را متوجه نشدم. می‌توانید به شکل دیگری بیان کنید؟",
+                    "برای پاسخ به این سوال نیاز به اطلاعات بیشتری دارم. لطفاً توضیح بیشتری بدهید.",
+                    "در حال حاضر نمی‌توانم به این سوال پاسخ دهم. می‌توانید از بخش‌های دیگر سایت کمک بگیرید یا با پشتیبانی تماس بگیرید."
+                ];
+                
+                return fallbackResponses[Math.floor(Math.random() * fallbackResponses.length)];
+            }
+        }
+
+        // مدیریت کلیک روی دکمه‌های اصلی
+        document.querySelectorAll('.main-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const target = this.getAttribute('data-target');
+                
+                if (target === 'uploader') {
+                    showPage('uploader');
+                } else if (target === 'website') {
+                    showPage('website');
+                } else if (target === 'bots') {
+                    showPage('rubika-bots');
+                } else if (target === 'graphic') {
+                    showPage('graphic');
+                } else if (target === 'shad') {
+                    showPage('shad-bots');
+                } else if (target === 'rubika') {
+                    showPage('rubika-bots');
+                } else if (target === 'guarantee') {
+                    showChatbotMessage('تمام محصولات ما دارای ضمانت کیفیت 100% هستند. در صورت عدم رضایت، وجه شما بازگردانده می‌شود.');
+                } else if (target === 'users') {
+                    showChatbotMessage('ما بیش از 10,000 کاربر راضی داریم که از محصولات ما استفاده می‌کنند.');
+                } else if (target === 'satisfaction') {
+                    showChatbotMessage('رضایت کاربران ما با امتیاز 4.9 از 5 نشان‌دهنده کیفیت بالای خدمات ماست.');
+                } else if (target === 'updates') {
+                    showChatbotMessage('تمام ربات‌های ما به صورت رایگان آپدیت می‌شوند تا همیشه از آخرین ویژگی‌ها بهره‌مند شوید.');
+                } else if (target === 'consultation') {
+                    showChatbotMessage('برای دریافت مشاوره رایگان با شماره 09934942150 تماس بگیرید یا در روبیکا (@hercul_h) پیام دهید.');
+                } else if (target === 'support') {
+                    showChatbotMessage('پشتیبانی ما 24 ساعته و 7 روز هفته آماده پاسخگویی به سوالات شماست. شماره تماس: 09934942150');
+                }
+            });
+        });
+        
+        function showChatbotMessage(message) {
+            // باز کردن پنجره چت بات اگر بسته است
+            if (!chatbotWindow.classList.contains('active')) {
+                chatbotWindow.classList.add('active');
+            }
+            
+            // نمایش پیام در چت بات
+            const botMessage = document.createElement('div');
+            botMessage.className = 'chatbot-message bot-message';
+            botMessage.textContent = message;
+            chatbotBody.appendChild(botMessage);
+            chatbotBody.scrollTop = chatbotBody.scrollHeight;
+        }
+
+        // دکمه بازگشت به بالا
+        window.addEventListener('scroll', function() {
+            const backToTop = document.getElementById('backToTop');
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('active');
+            } else {
+                backToTop.classList.remove('active');
+            }
+        });
+        
+        document.getElementById('backToTop').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // فرم تماس - ارسال به ربات تلگرام
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // جمع آوری اطلاعات فرم
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // نمایش اسپینر و تغییر متن دکمه
+            const submitBtn = document.getElementById('submitBtn');
+            const submitText = document.getElementById('submitText');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            
+            submitText.textContent = 'در حال ارسال...';
+            loadingSpinner.style.display = 'inline-block';
+            submitBtn.disabled = true;
+            
+            try {
+                // ارسال پیام به ربات تلگرام
+                const telegramBotToken = '7882283597:AAGJ9eHslEkj6-gLPR-ZmtmLvJ-GsXvneeQ';
+                const chatId = '6111202805'; // شناسه چت ادمین
+                
+                const text = `پیام جدید از مارکت بات پلاس:\n\n` +
+                             `نام: ${name}\n` +
+                             `ایمیل: ${email}\n` +
+                             `تلفن: ${phone}\n` +
+                             `موضوع: ${subject}\n` +
+                             `پیام:\n${message}`;
+                
+                const response = await axios.post(
+                    `https://api.telegram.org/bot${telegramBotToken}/sendMessage`,
+                    {
+                        chat_id: chatId,
+                        text: text,
+                        parse_mode: 'HTML'
+                    }
+                );
+                
+                // نمایش پیام موفقیت
+                showAlert('پیام شما با موفقیت ارسال شد! به زودی با شما تماس خواهیم گرفت.', 'success');
+                
+                // ریست فرم
+                this.reset();
+                
+            } catch (error) {
+                console.error('Error sending message to Telegram:', error);
+                showAlert('خطا در ارسال پیام. لطفاً دوباره تلاش کنید یا مستقیماً با شماره 09934942150 تماس بگیرید.', 'danger');
+            } finally {
+                submitText.textContent = 'ارسال پیام';
+                loadingSpinner.style.display = 'none';
+                submitBtn.disabled = false;
+            }
+        });
+        
+        // نمایش پیام آلرت
+        function showAlert(message, type) {
+            const alertElement = document.querySelector('.alert-message');
+            const alertText = document.getElementById('alert-text');
+            
+            alertElement.classList.remove('alert-success', 'alert-danger');
+            alertElement.classList.add(`alert-${type}`);
+            alertText.textContent = message;
+            
+            // نمایش پیام
+            alertElement.style.display = 'block';
+            
+            // مخفی کردن خودکار پس از 5 ثانیه
+            setTimeout(() => {
+                alertElement.style.display = 'none';
+            }, 5000);
+        }
+
+        // کارت‌های 3D
+        document.querySelectorAll('.modern-card').forEach((card, index) => {
+            if (index % 2 === 0) { // فقط برخی از کارت‌ها را 3D می‌کنیم
+                card.classList.add('card-3d');
+                card.innerHTML = `
+                    <div class="card-3d-inner">
+                        <div class="card-3d-front">
+                            ${card.innerHTML}
+                        </div>
+                        <div class="card-3d-back">
+                            <h4 class="text-white">برای خرید این محصول</h4>
+                            <p class="text-white-50">با شماره 09934942150 تماس بگیرید یا در روبیکا (@hercul_h) پیام دهید.</p>
+                            <a href="https://rubika.ir/hercul_h" class="btn btn-light mt-3">خرید از روبیکا</a>
+                        </div>
+                    </div>
+                `;
+            }
+        });
+
+        // سیستم کاربری
+        let currentUser = null;
+        const userMenuContainer = document.getElementById('userMenuContainer');
+        const loginNavItem = document.getElementById('loginNavItem');
+        const usernameNav = document.getElementById('usernameNav');
+        const unreadMessagesBadge = document.getElementById('unreadMessagesBadge');
+        const unreadMessagesBadgeDropdown = document.getElementById('unreadMessagesBadgeDropdown');
+        
+        // بررسی وضعیت ورود کاربر
+        function checkLoginStatus() {
+            const userData = localStorage.getItem('userData') || sessionStorage.getItem('userData');
+            if (userData) {
+                currentUser = JSON.parse(userData);
+                updateUserUI();
+                checkForNewMessages();
+            }
+        }
+        
+        // به‌روزرسانی رابط کاربری بر اساس وضعیت ورود
+        function updateUserUI() {
+            if (currentUser) {
+                userMenuContainer.style.display = 'block';
+                loginNavItem.style.display = 'none';
+                usernameNav.textContent = currentUser.username;
+                
+                // به‌روزرسانی اطلاعات پروفایل
+                document.getElementById('profileUsername').textContent = currentUser.username;
+                document.getElementById('profileEmail').textContent = currentUser.email;
+                document.getElementById('profilePhone').textContent = currentUser.phone || 'ثبت نشده';
+                
+                // تنظیم مقادیر فرم پروفایل
+                document.getElementById('profileName').value = currentUser.name || '';
+                document.getElementById('profileUsername').value = currentUser.username;
+                document.getElementById('profileEmailInput').value = currentUser.email;
+                document.getElementById('profilePhoneInput').value = currentUser.phone || '';
+                
+                // نمایش آواتار کاربر
+                if (currentUser.avatar) {
+                    document.getElementById('avatarPreview').src = currentUser.avatar;
+                }
+                
+                // بارگذاری پیام‌های کاربر
+                loadUserMessages();
+            } else {
+                userMenuContainer.style.display = 'none';
+                loginNavItem.style.display = 'block';
+            }
+        }
+        
+        // فرم ثبت نام
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('regName').value;
+            const username = document.getElementById('regUsername').value;
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('regPhone').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            
+            // اعتبارسنجی ساده
+            if (password !== confirmPassword) {
+                showAlert('رمز عبور و تکرار آن مطابقت ندارند.', 'danger');
+                return;
+            }
+            
+            // ذخیره اطلاعات کاربر
+            currentUser = {
+                name,
+                username,
+                email,
+                phone,
+                password,
+                avatar: 'https://via.placeholder.com/150',
+                messages: []
+            };
+            
+            const rememberMe = document.getElementById('rememberMe')?.checked;
+            if (rememberMe) {
+                localStorage.setItem('userData', JSON.stringify(currentUser));
+            } else {
+                sessionStorage.setItem('userData', JSON.stringify(currentUser));
+            }
+            
+            // ارسال اطلاعات به ربات تلگرام
+            sendUserDataToTelegram(currentUser);
+            
+            // به‌روزرسانی رابط کاربری
+            updateUserUI();
+            
+            // نمایش پیام موفقیت
+            showAlert('ثبت نام شما با موفقیت انجام شد! خوش آمدید.', 'success');
+            
+            // بازگشت به صفحه اصلی
+            showPage('home');
+        });
+        
+        // فرم ورود
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+            
+            // در حالت واقعی اینجا باید با سرور چک شود
+            // برای نمونه، از localStorage استفاده می‌کنیم
+            const userData = JSON.parse(localStorage.getItem('userData') || sessionStorage.getItem('userData') || 'null');
+            
+            if (userData && userData.email === email && userData.password === password) {
+                currentUser = userData;
+                
+                if (rememberMe) {
+                    localStorage.setItem('userData', JSON.stringify(currentUser));
+                } else {
+                    sessionStorage.setItem('userData', JSON.stringify(currentUser));
+                }
+                
+                updateUserUI();
+                showAlert('ورود موفقیت‌آمیز بود! خوش آمدید.', 'success');
+                showPage('home');
+                
+                // بررسی پیام‌های جدید
+                checkForNewMessages();
+            } else {
+                showAlert('ایمیل یا رمز عبور اشتباه است.', 'danger');
+            }
+        });
+        
+        // فرم ویرایش پروفایل
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            currentUser.name = document.getElementById('profileName').value;
+            currentUser.email = document.getElementById('profileEmailInput').value;
+            currentUser.phone = document.getElementById('profilePhoneInput').value;
+            
+            const rememberMe = document.getElementById('rememberMe')?.checked;
+            if (rememberMe) {
+                localStorage.setItem('userData', JSON.stringify(currentUser));
+            } else {
+                sessionStorage.setItem('userData', JSON.stringify(currentUser));
+            }
+            
+            updateUserUI();
+            showAlert('تغییرات با موفقیت ذخیره شد.', 'success');
+        });
+        
+        // فرم تغییر رمز عبور
+        document.getElementById('passwordForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmNewPassword = document.getElementById('confirmNewPassword').value;
+            
+            if (currentUser.password !== currentPassword) {
+                showAlert('رمز عبور فعلی اشتباه است.', 'danger');
+                return;
+            }
+            
+            if (newPassword !== confirmNewPassword) {
+                showAlert('رمز عبور جدید و تکرار آن مطابقت ندارند.', 'danger');
+                return;
+            }
+            
+            currentUser.password = newPassword;
+            
+            const rememberMe = document.getElementById('rememberMe')?.checked;
+            if (rememberMe) {
+                localStorage.setItem('userData', JSON.stringify(currentUser));
+            } else {
+                sessionStorage.setItem('userData', JSON.stringify(currentUser));
+            }
+            
+            showAlert('رمز عبور با موفقیت تغییر یافت.', 'success');
+            this.reset();
+        });
+        
+        // آپلود آواتار کاربر
+        document.getElementById('avatarUpload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    currentUser.avatar = event.target.result;
+                    document.getElementById('avatarPreview').src = event.target.result;
+                    
+                    const rememberMe = document.getElementById('rememberMe')?.checked;
+                    if (rememberMe) {
+                        localStorage.setItem('userData', JSON.stringify(currentUser));
+                    } else {
+                        sessionStorage.setItem('userData', JSON.stringify(currentUser));
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // خروج کاربر
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('userData');
+            sessionStorage.removeItem('userData');
+            updateUserUI();
+            showAlert('با موفقیت خارج شدید.', 'success');
+            showPage('home');
+        }
+        
+        // ارسال اطلاعات کاربر به ربات تلگرام
+        function sendUserDataToTelegram(userData) {
+            const telegramBotToken = '7882283597:AAGJ9eHslEkj6-gLPR-ZmtmLvJ-GsXvneeQ';
+            const chatId = '6111202805'; // شناسه چت ادمین
+            
+            const text = `کاربر جدید در مارکت بات پلاس ثبت نام کرد:\n\n` +
+                         `نام: ${userData.name}\n` +
+                         `نام کاربری: ${userData.username}\n` +
+                         `ایمیل: ${userData.email}\n` +
+                         `تلفن: ${userData.phone || 'ثبت نشده'}\n` +
+                         `تاریخ ثبت نام: ${new Date().toLocaleString('fa-IR')}`;
+            
+            axios.post(
+                `https://api.telegram.org/bot${telegramBotToken}/sendMessage`,
+                {
+                    chat_id: chatId,
+                    text: text,
+                    parse_mode: 'HTML'
+                }
+            ).catch(error => {
+                console.error('Error sending user data to Telegram:', error);
+            });
+        }
+        
+        // بارگذاری پیام‌های کاربر
+        function loadUserMessages() {
+            if (!currentUser) return;
+            
+            const messagesContainer = document.getElementById('messagesContainer');
+            messagesContainer.innerHTML = '';
+            
+            if (currentUser.messages && currentUser.messages.length > 0) {
+                currentUser.messages.forEach(msg => {
+                    const messageElement = document.createElement('div');
+                    messageElement.className = 'message-item';
+                    if (msg.unread) {
+                        messageElement.innerHTML = `<div class="message-unread"></div>`;
+                    }
+                    messageElement.innerHTML += `
+                        <div class="d-flex justify-content-between">
+                            <span class="message-from">${msg.from}</span>
+                            <span class="message-time">${msg.time}</span>
+                        </div>
+                        <div class="message-content">
+                            ${msg.content}
+                        </div>
+                    `;
+                    messagesContainer.appendChild(messageElement);
+                });
+            } else {
+                messagesContainer.innerHTML = '<p class="text-center text-muted">هنوز پیامی دریافت نکرده‌اید.</p>';
+            }
+        }
+        
+        // علامت زدن پیام‌ها به عنوان خوانده شده
+        function markMessagesAsRead() {
+            if (!currentUser || !currentUser.messages) return;
+            
+            let hasUnread = false;
+            currentUser.messages.forEach(msg => {
+                if (msg.unread) {
+                    msg.unread = false;
+                    hasUnread = true;
+                }
+            });
+            
+            if (hasUnread) {
+                const rememberMe = document.getElementById('rememberMe')?.checked;
+                if (rememberMe) {
+                    localStorage.setItem('userData', JSON.stringify(currentUser));
+                } else {
+                    sessionStorage.setItem('userData', JSON.stringify(currentUser));
+                }
+                
+                updateUnreadBadge();
+                loadUserMessages();
+            }
+        }
+        
+        // به‌روزرسانی نشانگر پیام‌های خوانده نشده
+        function updateUnreadBadge() {
+            if (!currentUser || !currentUser.messages) {
+                unreadMessagesBadge.style.display = 'none';
+                unreadMessagesBadgeDropdown.style.display = 'none';
+                return;
+            }
+            
+            const unreadCount = currentUser.messages.filter(msg => msg.unread).length;
+            if (unreadCount > 0) {
+                unreadMessagesBadge.style.display = 'flex';
+                unreadMessagesBadge.textContent = unreadCount;
+                unreadMessagesBadgeDropdown.style.display = 'inline-block';
+                unreadMessagesBadgeDropdown.textContent = unreadCount;
+            } else {
+                unreadMessagesBadge.style.display = 'none';
+                unreadMessagesBadgeDropdown.style.display = 'none';
+            }
+        }
+        
+        // شبیه‌سازی دریافت پیام از تلگرام
+        function simulateTelegramMessage(username, message) {
+            if (!currentUser || currentUser.username !== username) return;
+            
+            // اضافه کردن پیام جدید به لیست پیام‌های کاربر
+            if (!currentUser.messages) {
+                currentUser.messages = [];
+            }
+            
+            currentUser.messages.unshift({
+                from: 'پشتیبانی مارکت بات پلاس',
+                time: 'همین الان',
+                content: message,
+                unread: true
+            });
+            
+            // ذخیره کاربر
+            const rememberMe = document.getElementById('rememberMe')?.checked;
+            if (rememberMe) {
+                localStorage.setItem('userData', JSON.stringify(currentUser));
+            } else {
+                sessionStorage.setItem('userData', JSON.stringify(currentUser));
+            }
+            
+            // به‌روزرسانی رابط کاربری
+            updateUnreadBadge();
+            
+            // اگر صفحه پیام‌ها باز است، پیام‌ها را مجدداً بارگذاری کن
+            if (document.getElementById('user-messages').classList.contains('active')) {
+                loadUserMessages();
+            } else {
+                // نمایش نوتیفیکیشن
+                showAlert(`پیام جدید دریافت کردید: ${message.substring(0, 30)}...`, 'success');
+            }
+        }
+        
+        // بررسی دوره‌ای برای پیام‌های جدید از سرور
+        function checkForNewMessages() {
+            if (!currentUser) return;
+            
+            // در حالت واقعی اینجا باید به سرور متصل شوید و پیام‌های جدید را دریافت کنید
+            // برای نمونه، از یک شبیه‌سازی استفاده می‌کنیم
+            setTimeout(() => {
+                // 30% احتمال دریافت پیام جدید
+                if (Math.random() < 0.3) {
+                    const sampleMessages = [
+                        "سلام! پیام شما دریافت شد. به زودی با شما تماس خواهیم گرفت.",
+                        "سفارش شما با موفقیت ثبت شد. کد پیگیری: MPB-" + Math.floor(1000 + Math.random() * 9000),
+                        "پاسخ به سوال شما: بله، تمام ربات‌های ما دارای پشتیبانی 24 ساعته هستند.",
+                        "ممنون از خرید شما! در صورت هرگونه سوال با ما در تماس باشید."
+                    ];
+                    
+                    const randomMessage = sampleMessages[Math.floor(Math.random() * sampleMessages.length)];
+                    simulateTelegramMessage(currentUser.username, randomMessage);
+                }
+                
+                // بررسی مجدد پس از 1 دقیقه
+                setTimeout(checkForNewMessages, 60000);
+            }, 5000);
+        }
+        
+        // بررسی وضعیت ورود هنگام بارگذاری صفحه
+        window.addEventListener('DOMContentLoaded', () => {
+            checkLoginStatus();
+            
+            // نمونه پیام از تلگرام پس از 10 ثانیه
+            setTimeout(() => {
+                simulateTelegramMessage('testuser', 'سلام! این یک پیام نمونه از پشتیبانی است.');
+            }, 10000);
+        });
+    </script>
+</body>
+</html>
